@@ -1,0 +1,10 @@
+{
+  "name": "odoo-delivery",
+  "description": "Project delivery skills for Odoo 16.0 to 20.0: test plans and UAT, go-live and cutover, support triage, and version upgrade projects.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Odoo Integrator Skills maintainers"
+  },
+  "license": "LGPL-3.0-only",
+  "keywords": ["odoo", "erp", "uat", "go-live", "support", "upgrade", "project-management"]
+}

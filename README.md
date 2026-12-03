@@ -1,0 +1,114 @@
+# Odoo Integrator Skills
+
+A Claude Code plugin marketplace for companies that implement Odoo: skills for developers,
+functional consultants, business analysts, project managers, QA and support, valid for
+**Odoo 16.0 to 20.0**, Community and Enterprise, Odoo Online, Odoo.sh and on-premise.
+
+Why these skills and not others: see [ANALYSIS.md](ANALYSIS.md) (how an Odoo project runs, what
+each role does, where time and credibility are lost, and the version changes every skill
+respects).
+
+## Install
+
+```bash
+claude plugin marketplace add <path-or-git-url-of-this-repository>
+```
+
+```bash
+claude plugin install odoo-dev@odoo-integrator-skills
+```
+
+```bash
+claude plugin install odoo-functional@odoo-integrator-skills
+```
+
+```bash
+claude plugin install odoo-delivery@odoo-integrator-skills
+```
+
+Install only the plugins of your role. Inside a session, `/plugin` does the same.
+
+**If you installed Odoo's own skills** (`odoo-guidelines`, `odoo-web-guidelines`,
+`odoo-security`, `odoo-review`, copied from the `skills/` folder of the Odoo 20.0 source into
+`~/.claude/skills`, `.claude/skills` or `.agents/skills`), remove those copies after installing
+`odoo-dev`. They are written for 20.0 only and would still be offered next to the plugin's
+version-aware copies, giving 20.0 rules (`ir.access`, `models.Constraint`, `Domain`) on 16.0 to
+19.0 projects.
+
+## Plugins and skills
+
+### `odoo-dev`: developers and tech leads
+
+| Skill | What it produces |
+|---|---|
+| `odoo-version` | The project's version, edition and hosting; the 16.0 to 20.0 API matrix; a checker that finds code written for another version |
+| `odoo-guidelines` | Odoo's official house rules for addon code (outside `static/`), each version-sensitive rule marked with its versions |
+| `odoo-web-guidelines` | Odoo's official rules for JavaScript, OWL templates and SCSS, with the OWL 2 / OWL 3, QUnit / Hoot and `publicWidget` / `Interaction` splits |
+| `odoo-security` | Odoo's official security audit, adapted to `ir.model.access` + `ir.rule` (16.0-19.0) and `ir.access` (20.0) |
+| `odoo-review` | Code review: rules pass, version checker, merits pass, consumers outside the diff |
+| `odoo-develop` | A feature built in a custom addon: parent code read, extension point chosen, version-exact code, database safety, tests |
+| `odoo-port-module` | Custom addons ported to a new version: `upgrade_code`, checker, overrides and XPaths re-checked, migration scripts |
+| `odoo-debug` | Root cause of errors and slowness from evidence, on a copy |
+| `odoo-integration` | Integration design and code: XML-RPC/JSON-RPC or JSON-2, webhooks, idempotent upserts, post-commit calls |
+
+### `odoo-functional`: functional consultants and business analysts
+
+| Skill | What it produces |
+|---|---|
+| `odoo-requirements` | Workshop packs per business flow; atomic requirements with acceptance criteria; questions log |
+| `odoo-fit-gap` | Requirements typed Standard / Configuration / Studio / OCA / Development / Process change, with evidence and estimate basis |
+| `odoo-functional-spec` | Specifications of gaps, signed by the client and buildable by a developer |
+| `odoo-configuration` | Ordered configuration workbook with irreversible settings flagged and a test per task |
+| `odoo-data-migration` | Migration plan, templates with external IDs, opening balances, rehearsals and validation |
+
+### `odoo-delivery`: project managers, QA and support
+
+| Skill | What it produces |
+|---|---|
+| `odoo-test-plan` | End-to-end scenarios with expected accounting effects, defect log, regression pack, UAT exit criteria |
+| `odoo-go-live` | Go/no-go, cutover plan, technical and functional checklists, rollback, hypercare |
+| `odoo-support-triage` | Ticket classified, prioritised, routed, with the answer to the user |
+| `odoo-upgrade` | Version upgrade project: assessment, path, test cycles with key-figure reconciliation, cutover |
+
+## The project profile
+
+Every skill starts by resolving the project's context and offers to save it in
+`ODOO_PROJECT.md` at the project root, so no other skill asks again:
+
+```markdown
+# Odoo project
+- Odoo version: 18.0
+- Edition: Enterprise
+- Hosting: Odoo.sh
+- Localization(s): l10n_fr
+- Studio allowed: no
+- OCA modules allowed: yes
+- Deliverable language: French
+```
+
+Company policies (Studio, OCA, language, estimate grid) live here, per project, not in the skills.
+
+## Sources and verification
+
+- Version facts were checked against the Odoo source of each version (stable branch tips of
+  16.0 to 19.0 and the 20.0 release), and against the odoo-semantic index. The
+  `odoo-version` checker returns no error on Odoo's own addons for each version.
+- When the odoo-semantic MCP server is connected, skills use it to verify core code; without it
+  they fall back to the local Odoo source, then to the documentation, and say what was not
+  verified.
+
+## License
+
+LGPL-3.0 (see `LICENSE` and `COPYING`). The skills `odoo-guidelines`, `odoo-web-guidelines`,
+`odoo-security` and `odoo-review` are derived from the `skills/` directory of Odoo 20.0,
+Copyright Odoo S.A., LGPL-3, and were modified to state the versions each rule applies to and to
+address integrator projects.
+
+## Contributing
+
+- A version-dependent rule states its range and is checked in the source of each version; add it
+  to `plugins/odoo-dev/skills/odoo-version/references/version-matrix.md`, and to the checker when
+  it can be detected by pattern.
+- After changing the checker, run it on Odoo's own addons of each version with `--version` set to
+  that version: it must report no error.
+- Validate before publishing: `claude plugin validate .` and `claude plugin validate plugins/<name>`.

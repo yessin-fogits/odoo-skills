@@ -1,0 +1,59 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "odoo-integrator-skills",
+  "description": "Skills for Odoo integrator teams (developers, functional consultants, business analysts, project managers, QA and support) on Odoo 16.0 to 20.0.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Odoo Integrator Skills maintainers"
+  },
+  "plugins": [
+    {
+      "name": "odoo-dev",
+      "source": "./plugins/odoo-dev",
+      "description": "Developer skills for Odoo 16.0 to 20.0: version detection and checker, Odoo's official coding, web, security and review rules made version-aware, feature development, module porting, debugging and integrations.",
+      "category": "development",
+      "tags": [
+        "odoo",
+        "odoo-16",
+        "odoo-17",
+        "odoo-18",
+        "odoo-19",
+        "odoo-20",
+        "python",
+        "owl",
+        "code-review",
+        "migration"
+      ]
+    },
+    {
+      "name": "odoo-functional",
+      "source": "./plugins/odoo-functional",
+      "description": "Functional consultant and business analyst skills for Odoo 16.0 to 20.0: discovery workshops and requirements, fit-gap with evidence, functional specifications, configuration workbooks and data migration.",
+      "category": "productivity",
+      "tags": [
+        "odoo",
+        "erp",
+        "business-analysis",
+        "fit-gap",
+        "requirements",
+        "configuration",
+        "data-migration"
+      ]
+    },
+    {
+      "name": "odoo-delivery",
+      "source": "./plugins/odoo-delivery",
+      "description": "Project delivery skills for Odoo 16.0 to 20.0: test plans and UAT, go-live and cutover, support triage, and version upgrade projects.",
+      "category": "productivity",
+      "tags": [
+        "odoo",
+        "erp",
+        "uat",
+        "go-live",
+        "support",
+        "upgrade",
+        "project-management"
+      ]
+    }
+  ]
+}

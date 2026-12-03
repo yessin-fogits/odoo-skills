@@ -1,0 +1,10 @@
+{
+  "name": "odoo-functional",
+  "description": "Functional consultant and business analyst skills for Odoo 16.0 to 20.0: discovery workshops and requirements, fit-gap with evidence, functional specifications, configuration workbooks and data migration.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Odoo Integrator Skills maintainers"
+  },
+  "license": "LGPL-3.0-only",
+  "keywords": ["odoo", "erp", "business-analysis", "fit-gap", "requirements", "configuration", "data-migration"]
+}
