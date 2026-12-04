@@ -17,10 +17,10 @@ class PrivateDataTest(unittest.TestCase):
                                   capture_output=True, text=True)
 
     def test_reports_real_looking_values(self):
-        result = self.scan("Contact ali@client.tn\n"
-                           "MF 1234567/A/A/M/000\n"
-                           "IBAN TN59 1000 6035 1835 9847 8831\n"
-                           "Server 192.168.1.10\n")
+        result = self.scan("Contact ali@client.tn\n"  # private-data: ok
+                           "MF 1234567/A/A/M/000\n"  # private-data: ok
+                           "IBAN TN59 1000 6035 1835 9847 8831\n"  # private-data: ok
+                           "Server 192.168.1.10\n")  # private-data: ok
         self.assertEqual(result.returncode, 1)
         for label in ("email address", "Tunisian tax ID", "IBAN", "private IP address"):
             self.assertIn(label, result.stdout)
