@@ -1,126 +1,109 @@
 # Odoo Integrator Skills
 
-A Claude Code plugin marketplace for companies that implement Odoo: skills for developers,
-functional consultants, business analysts, project managers, QA and support, valid for
-**Odoo 16.0 to 20.0**, Community and Enterprise, Odoo Online, Odoo.sh and on-premise.
+![Odoo Integrator Skills by Yessin Montassar, with the Fogits and Odoo logos](assets/odoo-integrator-skills.webp)
 
-Why these skills and not others: see [ANALYSIS.md](ANALYSIS.md) (how an Odoo project runs, what
-each role does, where time and credibility are lost, and the version changes every skill
-respects).
+**By [Yessin Montassar](https://github.com/yessin-fogits) at [Fogits](https://www.fogits.com/)**
+
+A Claude Code marketplace for teams implementing **Odoo 16.0–20.0** across Community and Enterprise, on Odoo Online, Odoo.sh, and on-premise. Each skill guides your assistant through one job, from preparing a discovery workshop to reviewing an addon or planning a cutover.
+
+[Install](#install) · [Find a skill](#which-skill-to-use) · [Follow an example](#how-skills-work-together) · [Contribute](#contributing-with-your-ai-assistant)
 
 ## Install
 
+Add the marketplace once. Then install the plugin for your role. For example, a functional consultant can run these two commands in a terminal.
+
 ```bash
 claude plugin marketplace add yessin-fogits/odoo-skills
-```
-
-```bash
-claude plugin install odoo-dev@odoo-integrator-skills
-```
-
-```bash
 claude plugin install odoo-functional@odoo-integrator-skills
 ```
 
-```bash
-claude plugin install odoo-delivery@odoo-integrator-skills
-```
+For another role, replace `odoo-functional` in the second command with a plugin from the table below. You can install several plugins. Inside Claude Code, use `/plugin` to manage them.
 
-Install only the plugins of your role. Inside a session, `/plugin` does the same.
+| If you work on… | Install this plugin |
+| --- | --- |
+| Discovery, configuration, and data migration | [odoo-functional](#functional-consulting) |
+| Addon development and code review | [odoo-dev](#development) |
+| QA, project delivery, and support | [odoo-delivery](#delivery-and-support) |
+| Tunisian invoicing and El Fatoora | [odoo-tunisia](#tunisian-invoicing) |
+| Improving the team's skills and plugins | [odoo-contribute](#team-contributions) |
 
-**If you installed Odoo's own skills** (`odoo-guidelines`, `odoo-web-guidelines`,
-`odoo-security`, `odoo-review`, copied from the `skills/` folder of the Odoo 20.0 source into
-`~/.claude/skills`, `.claude/skills` or `.agents/skills`), remove those copies after installing
-`odoo-dev`. They are written for 20.0 only and would still be offered next to the plugin's
-version-aware copies, giving 20.0 rules (`ir.access`, `models.Constraint`, `Domain`) on 16.0 to
-19.0 projects.
+**Try it.** With `odoo-functional` installed, ask *« Prépare un atelier pour comprendre comment le client traite les retours de marchandises. »* The requirements skill helps you prepare workshop questions and capture requirements with acceptance criteria.
 
-## Plugins and skills
+<details>
+<summary>Already using skills copied from Odoo 20.0?</summary>
 
-### `odoo-dev`: developers and tech leads
+After installing `odoo-dev`, check `~/.claude/skills`, `.claude/skills`, and `.agents/skills` for copies of `odoo-guidelines`, `odoo-web-guidelines`, `odoo-security`, and `odoo-review` from the Odoo 20.0 source. Remove those duplicate copies so Claude selects the version-aware plugin skills. The upstream copies apply 20.0 rules even when you work on an older release.
 
-| Skill | What it produces |
-|---|---|
-| `odoo-version` | The project's version, edition and hosting; the 16.0 to 20.0 API matrix; a checker that finds code written for another version |
-| `odoo-guidelines` | Odoo's official house rules for addon code (outside `static/`), each version-sensitive rule marked with its versions |
-| `odoo-web-guidelines` | Odoo's official rules for JavaScript, OWL templates and SCSS, with the OWL 2 / OWL 3, QUnit / Hoot and `publicWidget` / `Interaction` splits |
-| `odoo-security` | Odoo's official security audit, adapted to `ir.model.access` + `ir.rule` (16.0-19.0) and `ir.access` (20.0) |
-| `odoo-review` | Code review: rules pass, version checker, merits pass, consumers outside the diff |
-| `odoo-develop` | A feature built in a custom addon: parent code read, extension point chosen, version-exact code, database safety, tests |
-| `odoo-port-module` | Custom addons ported to a new version: `upgrade_code`, checker, overrides and XPaths re-checked, migration scripts |
-| `odoo-debug` | Root cause of errors and slowness from evidence, on a copy |
-| `odoo-integration` | Integration design and code: XML-RPC/JSON-RPC or JSON-2, webhooks, idempotent upserts, post-commit calls |
-
-### `odoo-functional`: functional consultants and business analysts
-
-| Skill | What it produces |
-|---|---|
-| `odoo-requirements` | Workshop packs per business flow; atomic requirements with acceptance criteria; questions log |
-| `odoo-fit-gap` | Requirements typed Standard / Configuration / Studio / OCA / Third-party addon / Development / Process change, with evidence and estimate basis |
-| `odoo-functional-spec` | Specifications of gaps, signed by the client and buildable by a developer |
-| `odoo-configuration` | Ordered configuration workbook with irreversible settings flagged and a test per task |
-| `odoo-data-migration` | Migration plan, templates with external IDs, opening balances, rehearsals and validation |
-
-### `odoo-delivery`: project managers, QA and support
-
-| Skill | What it produces |
-|---|---|
-| `odoo-test-plan` | End-to-end scenarios with expected accounting effects, defect log, regression pack, UAT exit criteria |
-| `odoo-go-live` | Go/no-go, cutover plan, technical and functional checklists, rollback, hypercare |
-| `odoo-support-triage` | Ticket classified, prioritised, routed, with the answer to the user |
-| `odoo-upgrade` | Version upgrade project: assessment, path, test cycles with key-figure reconciliation, cutover |
-
-### `odoo-tunisia`: Tunisian invoicing projects
-
-Install with `claude plugin install odoo-tunisia@odoo-integrator-skills`.
-Use `odoo-tn-accounting-fit-gap` for a French discovery workshop, an accounting coverage
-matrix and an El Fatoora connector assessment. The [fictional distributor case](plugins/odoo-tunisia/skills/odoo-tn-accounting-fit-gap/references/distributeur.md)
-includes a partial credit note and five acceptance scenarios.
-
-### `odoo-contribute`: everyone who improves these skills
-
-| Skill | What it produces |
-|---|---|
-| `propose-change` | A request in English, French, Arabic or Derja turned into a skill or plugin change, tested, and opened or updated as a pull request |
-
-See [Contributing with your AI assistant](#contributing-with-your-ai-assistant).
+</details>
 
 ## Which skill to use
 
-Say it the way you would to a colleague; these are the phrases each skill answers to.
+Choose a request that sounds like yours. Open the skill name to read its workflow.
 
-| You say | Skill |
-|---|---|
-| "Which Odoo version is this?", "ce code marche-t-il en 18 ?" | `odoo-version` |
-| "Add a field to the sale order", "développer un module" | `odoo-develop` |
-| "Review this MR", "relis ce module" | `odoo-review` |
-| "Is this `sudo()` safe?", "audit the security of this addon" | `odoo-security` |
-| "I get this traceback", "ça plante", "c'est lent" | `odoo-debug` |
-| "Migrate this module to 18", "portage en v19" (code only) | `odoo-port-module` |
-| "Connect Odoo to our WMS", "API Odoo", "webhook" | `odoo-integration` |
-| "Prepare the sales workshop", "compte rendu d'atelier" | `odoo-requirements` |
-| "Is this standard?", "analyse d'écart", "chiffrage" | `odoo-fit-gap` |
-| "Write the spec for this gap", "spécification fonctionnelle" | `odoo-functional-spec` |
-| "What do we configure first?", "plan de paramétrage" | `odoo-configuration` |
-| "Import customers", "reprise de données", "soldes d'ouverture" | `odoo-data-migration` |
-| "UAT scenarios", "cahier de recette" | `odoo-test-plan` |
-| "Cutover plan", "go/no-go", "mise en production" | `odoo-go-live` |
-| "A user reports…", "ticket client" | `odoo-support-triage` |
-| "Upgrade the database from 16 to 18", "montée de version" (whole project) | `odoo-upgrade` |
-| "Facturation tunisienne", "El Fatoora", "avoir partiel" | `odoo-tn-accounting-fit-gap` |
-| "Improve the test-plan skill", "proposer une amélioration" | `propose-change` |
+### Functional consulting
 
-"Migration" alone is ambiguous: a database moving to a new version is `odoo-upgrade`, custom code
-moving to a new version is `odoo-port-module`, data coming from another system is
-`odoo-data-migration`.
+| Ask your assistant | Skill | What you get |
+| --- | --- | --- |
+| “Prepare the sales workshop.” | [`odoo-requirements`](plugins/odoo-functional/skills/odoo-requirements/SKILL.md) | Workshop pack, requirements, acceptance criteria, and open questions |
+| « Est-ce standard ou faut-il développer ? » | [`odoo-fit-gap`](plugins/odoo-functional/skills/odoo-fit-gap/SKILL.md) | A decision per requirement, with evidence and a basis for estimation |
+| “Write the functional spec for this gap.” | [`odoo-functional-spec`](plugins/odoo-functional/skills/odoo-functional-spec/SKILL.md) | A specification ready for client sign-off and developer handoff |
+| « Que doit-on paramétrer en premier ? » | [`odoo-configuration`](plugins/odoo-functional/skills/odoo-configuration/SKILL.md) | An ordered workbook with irreversible settings flagged and a test per task |
+| “Import customers and opening balances.” | [`odoo-data-migration`](plugins/odoo-functional/skills/odoo-data-migration/SKILL.md) | Import templates, external IDs, rehearsal steps, and reconciliation checks |
 
-## The project profile
+### Development
 
-Project implementation skills start by resolving the project's context and offer to save it in
-`ODOO_PROJECT.md` at the project root, so no other skill asks again:
+| Ask your assistant | Skill | What you get |
+| --- | --- | --- |
+| « Ce code marche-t-il en 18 ? » | [`odoo-version`](plugins/odoo-dev/skills/odoo-version/SKILL.md) | Project version, edition, hosting, and checks for incompatible APIs |
+| “Which Odoo conventions apply to this model?” | [`odoo-guidelines`](plugins/odoo-dev/skills/odoo-guidelines/SKILL.md) | Version-specific coding rules for addon code outside `static/` |
+| “Which OWL and frontend test conventions apply?” | [`odoo-web-guidelines`](plugins/odoo-dev/skills/odoo-web-guidelines/SKILL.md) | Rules for JavaScript, OWL templates, SCSS, and frontend tests |
+| “Review access rights on this addon.” | [`odoo-security`](plugins/odoo-dev/skills/odoo-security/SKILL.md) | An audit using the access model for the target release |
+| « Relis ce module. » | [`odoo-review`](plugins/odoo-dev/skills/odoo-review/SKILL.md) | Review findings covering conventions, version mismatches, and affected callers |
+| “Add a field to the sale order.” | [`odoo-develop`](plugins/odoo-dev/skills/odoo-develop/SKILL.md) | A custom-addon implementation and tests for the target version |
+| “Port this addon to 19.” | [`odoo-port-module`](plugins/odoo-dev/skills/odoo-port-module/SKILL.md) | Ported code with overrides, XPaths, and migration scripts checked |
+| « Ça plante à la confirmation de commande. » | [`odoo-debug`](plugins/odoo-dev/skills/odoo-debug/SKILL.md) | A diagnosis based on evidence from a project copy |
+| “Connect Odoo to our warehouse system.” | [`odoo-integration`](plugins/odoo-dev/skills/odoo-integration/SKILL.md) | An integration design and code covering APIs, webhooks, and safe retries |
+
+### Delivery and support
+
+| Ask your assistant | Skill | What you get |
+| --- | --- | --- |
+| « Prépare le cahier de recette. » | [`odoo-test-plan`](plugins/odoo-delivery/skills/odoo-test-plan/SKILL.md) | End-to-end scenarios, expected accounting effects, and UAT exit criteria |
+| “Plan our production cutover.” | [`odoo-go-live`](plugins/odoo-delivery/skills/odoo-go-live/SKILL.md) | Go/no-go criteria, cutover and rollback steps, and post-launch support |
+| « Un client signale ce problème. » | [`odoo-support-triage`](plugins/odoo-delivery/skills/odoo-support-triage/SKILL.md) | A prioritised ticket, an owner or route, and a response to the user |
+| “Upgrade our database from 16 to 18.” | [`odoo-upgrade`](plugins/odoo-delivery/skills/odoo-upgrade/SKILL.md) | A project plan covering rehearsals, key-figure reconciliation, and cutover |
+
+For migration requests, say **what is moving**. An existing Odoo database uses `odoo-upgrade`, a custom addon's code uses `odoo-port-module`, and records from another system use `odoo-data-migration`.
+
+### Tunisian invoicing
+
+| Ask your assistant | Skill | What you get |
+| --- | --- | --- |
+| « Prépare un atelier sur la facturation tunisienne et El Fatoora. » | [`odoo-tn-accounting-fit-gap`](plugins/odoo-tunisia/skills/odoo-tn-accounting-fit-gap/SKILL.md) | A French workshop guide, accounting coverage matrix, and connector assessment |
+
+The [fictional distributor case](plugins/odoo-tunisia/skills/odoo-tn-accounting-fit-gap/references/distributeur.md) includes a partial credit note and five acceptance scenarios.
+
+### Team contributions
+
+| Ask your assistant | Skill | What you get |
+| --- | --- | --- |
+| « زيد مثال متاع فاتورة بالعربي والفرنسي في skill متاع recette. » | [`propose-change`](plugins/odoo-contribute/skills/propose-change/SKILL.md) | A skill or plugin change proposed in a pull request for team review |
+
+## How skills work together
+
+Suppose a distributor needs to issue a partial credit note. A consultant can carry the same case through three steps.
+
+1. Use `odoo-requirements` to document when staff issue the credit note and how they know it is correct.
+2. Give those acceptance criteria to `odoo-tn-accounting-fit-gap` to assess accounting coverage and identify what the El Fatoora connector needs to demonstrate.
+3. Give the agreed criteria and any remaining gaps to `odoo-test-plan` to build a UAT scenario with expected results.
+
+### The project profile
+
+Implementation skills can reuse `ODOO_PROJECT.md` in the client project's root. Save the agreed context there so colleagues working on the same implementation use the same version and policy choices.
 
 ```markdown
 # Odoo project
+
 - Odoo version: 18.0
 - Edition: Enterprise
 - Hosting: Odoo.sh
@@ -130,51 +113,20 @@ Project implementation skills start by resolving the project's context and offer
 - Deliverable language: French
 ```
 
-Company policies (Studio, OCA, language, estimate grid) live here, per project, not in the skills.
+## Contributing with your AI assistant
+
+Install `odoo-contribute` and connect your assistant to GitHub with your own account. It needs permission to read this repository, push a branch, and open a pull request. Team collaborators can push branches here. External contributors can use a fork.
+
+In Claude Code, run `/odoo-contribute:propose-change` with a request in English, French, Arabic, or Derja. For example, a teammate could ask the following.
+
+> Améliore la skill de recette pour vérifier le PDF d’une facture bilingue français-arabe. Utilise un client fictif avec un nom long. Montre-moi le résultat attendu et ouvre une PR.
+
+Continue in the same chat to update the pull request. You can also ask for a preview first. Other assistants working in this repository can follow [AGENTS.md](AGENTS.md). The [contribution guide](CONTRIBUTING.md) covers review, versioning, evaluations, privacy, and CI checks.
 
 ## Sources and verification
 
-- Version facts were checked against the Odoo source of each version (stable branch tips of
-  16.0 to 19.0 and the 20.0 release), and against the odoo-semantic index. The
-  `odoo-version` checker returns no error on Odoo's own addons for each version.
-- When the odoo-semantic MCP server is connected, skills use it to verify core code; without it
-  they fall back to the local Odoo source, then to the documentation, and say what was not
-  verified.
+Version-specific guidance draws on Odoo source for 16.0–19.0 stable branches, the 20.0 release, and the odoo-semantic index. The repository's version checker was tested on Odoo's own addons. During project work, skills use the connected odoo-semantic MCP server, local Odoo source, or documentation, and identify what they could verify. The [project analysis](ANALYSIS.md) explains the role coverage and version choices.
 
 ## License
 
-LGPL-3.0 (see `LICENSE` and `COPYING`). The skills `odoo-guidelines`, `odoo-web-guidelines`,
-`odoo-security` and `odoo-review` are derived from the `skills/` directory of Odoo 20.0,
-Copyright Odoo S.A., LGPL-3, and were modified to state the versions each rule applies to and to
-address integrator projects.
-
-## Contributing with your AI assistant
-
-Connect your AI tool to GitHub using your own account. It needs access to read this repository,
-push a contribution branch and open a pull request. Team members are added as collaborators and
-push branches here; anyone else works from a fork. A maintainer can help set up the connection
-once for each teammate.
-
-For Claude Code, add this marketplace and install the contribution plugin:
-
-```bash
-claude plugin marketplace add yessin-fogits/odoo-skills
-claude plugin install odoo-contribute@odoo-integrator-skills
-```
-
-In Claude Code, invoke `/odoo-contribute:propose-change` with your request. Other AI tools that
-open this repository read [AGENTS.md](AGENTS.md), which points them to the
-[contribution skill](plugins/odoo-contribute/skills/propose-change/SKILL.md). Example:
-
-> Améliore la skill de recette pour vérifier le PDF d’une facture bilingue français-arabe.
-> Utilise un client fictif avec un nom long. Montre-moi le résultat attendu et ouvre une PR.
-
-Reply in the same chat to refine the proposal. The assistant updates the same PR and gives you
-a link to share with your reviewer. You can also ask for a preview before publishing.
-
-## Contribution rules and checks
-
-Versions, branch names, languages, evals and privacy rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
-Every pull request runs plugin validation, a skill check (names, descriptions, size, links), the
-script and skill contract tests, a private-data scan and a version check, and is reviewed by the
-owners in `.github/CODEOWNERS`.
+The skills are distributed under [LGPL-3.0](LICENSE). See also [COPYING](COPYING). The four skills `odoo-guidelines`, `odoo-web-guidelines`, `odoo-security`, and `odoo-review` derive from the Odoo 20.0 source, copyright Odoo S.A., and adapt its guidance for integrator projects and multiple versions.
