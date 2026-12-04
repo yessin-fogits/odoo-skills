@@ -6,7 +6,8 @@ description: >-
   custom bug, Odoo standard bug, infrastructure or integration, change request), sets priority,
   routes to the right person, and drafts the answer to the user. Use for "a user reports...",
   "triage this ticket", "support request", "incident", "ticket client", "le client signale",
-  "anomalie", "bug en production".
+  "anomalie", "bug en production". Not for finding the root cause of a traceback or slowness in
+  code (odoo-debug).
 ---
 
 # Odoo support triage

@@ -6,7 +6,8 @@ description: >-
   extension point, write version-exact models, views, security and tests, keep existing
   databases safe, and prove it installs and passes. Use for "add a field to the sale order",
   "create a module for...", "override this method", "customize this view/report", "implement
-  this spec/ticket", "développer un module", "ajouter un champ", "surcharger".
+  this spec/ticket", "développer un module", "ajouter un champ", "surcharger". Not for moving an
+  existing addon to a new version (odoo-port-module) or diagnosing an error (odoo-debug).
 ---
 
 # Develop in an Odoo addon

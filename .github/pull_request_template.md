@@ -14,7 +14,8 @@
 ## Checks run
 
 - [ ] `claude plugin validate .` and `claude plugin validate plugins/<name>`
-- [ ] `python3 -m pytest tests` (when scripts changed)
+- [ ] `python3 scripts/check_skills.py`
+- [ ] `python3 -m pytest tests` (includes the skill contract tests)
 - [ ] `python3 scripts/check_private_data.py`
 - [ ] Eval saved or updated in `skills/<name>/evals/`
 - [ ] Plugin and marketplace versions bumped

@@ -6,7 +6,8 @@ description: >-
   cron and worker timeouts. Reproduces on a copy, finds the responsible addon and the root cause,
   and proposes a fix that does not hide the symptom. Use for "I get this error", "the update
   fails", "this screen is slow", "the cron is killed", "traceback", "erreur Odoo", "ça plante",
-  "c'est lent".
+  "c'est lent". Not for classifying, prioritising and answering a user's support ticket
+  (odoo-support-triage).
 ---
 
 # Debug Odoo

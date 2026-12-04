@@ -7,7 +7,7 @@ description: >-
   public methods/RPC, controller auth/CSRF, file access, deserialization,
   returning complex objects, getattr/setattr, timing attacks. Use when auditing
   an addon, or judging whether a specific construct (a sudo, raw SQL, a route,
-  ...) is safe.
+  ...) is safe. Not for a general code review of a diff (odoo-review).
 ---
 
 # Security audit of Odoo code

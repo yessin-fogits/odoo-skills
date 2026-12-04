@@ -34,7 +34,10 @@ jobs:
             claude plugin validate "$plugin"
           done
 
-      - name: Run script tests
+      - name: Check skill names, descriptions, size and links
+        run: python3 scripts/check_skills.py
+
+      - name: Run script and skill contract tests
         run: python3 -m pip install --quiet pytest && python3 -m pytest -q tests
 
       - name: Scan for private data

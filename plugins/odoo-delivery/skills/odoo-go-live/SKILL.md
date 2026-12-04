@@ -5,7 +5,8 @@ description: >-
   hour-by-hour cutover plan timed from rehearsals, technical checklist (server, mail, crons,
   backups, integrations, neutralized copies), functional checklist (users, sequences, opening
   balances, lock dates, documents), rollback criteria and hypercare. Use for "go-live
-  checklist", "cutover plan", "mise en production", "bascule", "démarrage", "go/no-go".
+  checklist", "cutover plan", "mise en production", "bascule", "démarrage", "go/no-go". Not for
+  writing test scenarios and UAT (odoo-test-plan).
 ---
 
 # Odoo go-live

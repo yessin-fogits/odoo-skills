@@ -6,7 +6,8 @@ description: >-
   manual API changes per version, overrides and XPaths re-checked against the new parent code,
   migration scripts for the data, and proof on an upgraded copy of the database. Use for
   "migrate this module to 18", "port our addons from 16 to 19", "upgrade custom modules",
-  "migration de modules", "portage en v19".
+  "migration de modules", "portage en v19". Not for the whole database upgrade project with test
+  cycles and cutover (odoo-upgrade) or importing legacy data (odoo-data-migration).
 ---
 
 # Port custom addons to a new Odoo version

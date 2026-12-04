@@ -1,7 +1,7 @@
 {
   "name": "odoo-delivery",
   "description": "Project delivery skills for Odoo 16.0 to 20.0: test plans and UAT, go-live and cutover, support triage, and version upgrade projects.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Odoo Integrator Skills maintainers"
   },

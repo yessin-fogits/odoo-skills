@@ -40,7 +40,7 @@ Then update everything a new or renamed skill touches, in the same PR:
 1. Write a realistic prompt that a colleague would type, and check the skill's result against the contributor's example. For an edit, also check one case the skill already handled.
 2. Save that prompt and the expected result as `skills/<name>/evals/<short-scenario>.md` (format in `CONTRIBUTING.md`), so reviewers and later contributors can rerun it.
 3. Check that every linked file exists and that version-specific claims match the Odoo source of each version they mention.
-4. From a checkout, run `claude plugin validate .`, `claude plugin validate plugins/<changed-plugin>`, `python3 scripts/check_private_data.py` and, when executable code changed, `python3 -m pytest tests`. With connector-only access, read the manifests, paths and frontmatter yourself and say that CI will run the rest.
+4. From a checkout, run `claude plugin validate .`, `claude plugin validate plugins/<changed-plugin>`, `python3 scripts/check_skills.py`, `python3 -m pytest tests` (it includes the skill contract tests) and `python3 scripts/check_private_data.py`. If a contract test fails because the change removes a rule on purpose, update `tests/test_skill_contracts.py` and explain why in the PR. With connector-only access, read the manifests, paths and frontmatter yourself and say that CI will run the rest.
 
 Show the contributor a short before-and-after example in their language. List the assumptions a domain expert should check. If they asked for a draft only, return the proposed changes. If they already asked you to publish, go ahead without asking again.
 

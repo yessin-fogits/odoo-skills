@@ -6,7 +6,9 @@ description: >-
   emails, cahier des charges, RFP, transcripts) into atomic, testable requirements with
   acceptance criteria, volumes and an open-questions log. Use for "prepare the sales workshop",
   "analyse these notes", "write the requirements", "what should we ask the client", "atelier",
-  "expression de besoin", "compte rendu", "cahier des charges", "recueil du besoin".
+  "expression de besoin", "compte rendu", "cahier des charges", "recueil du besoin". Not for
+  typing requirements as standard or development (odoo-fit-gap) or designing one gap
+  (odoo-functional-spec).
 ---
 
 # Odoo requirements

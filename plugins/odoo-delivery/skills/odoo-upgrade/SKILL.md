@@ -6,7 +6,8 @@ description: >-
   service, Odoo.sh, OpenUpgrade for Community), porting of custom addons, repeated test cycles on
   upgraded copies with regression tests and key-figure reconciliation, cutover and hypercare.
   Use for "upgrade from 16 to 18", "plan the migration to 19", "montée de version", "migration
-  de version", "upgrade project".
+  de version", "upgrade project". Not for porting the code of custom addons alone
+  (odoo-port-module) or importing legacy data from another system (odoo-data-migration).
 ---
 
 # Odoo version upgrade project
