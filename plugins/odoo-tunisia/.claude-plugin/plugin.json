@@ -1,0 +1,15 @@
+{
+  "name": "odoo-tunisia",
+  "description": "Tunisian invoicing discovery, accounting fit-gap and El Fatoora connector acceptance for Odoo integrators.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Odoo Integrator Skills maintainers"
+  },
+  "license": "LGPL-3.0-only",
+  "keywords": [
+    "odoo",
+    "tunisia",
+    "invoicing",
+    "fit-gap"
+  ]
+}

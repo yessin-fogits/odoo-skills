@@ -72,6 +72,10 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/odoo_version_check.py" check <path-to-addon
   them. `WARNING` lines are deprecated forms or names that may be a field of your own model:
   judge each one.
 - `--json` gives machine-readable output; exit code 1 means at least one error.
+- For CI, add `--strict`. An unresolved manifest series gives exit 2 when there are no
+  compatibility errors. Errors take precedence (exit 1). Supply the project's verified
+  `--version` to check addons with unversioned manifests. With `--strict --json`, counts go
+  to stderr and stdout keeps the per-addon JSON array.
 - Migration scripts (`migrations/`, `upgrades/`) and vendored `static/lib/` are skipped on purpose.
 
 Run it after writing or porting code, and before declaring an addon done. It catches the

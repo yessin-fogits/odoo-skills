@@ -56,7 +56,7 @@ version-aware copies, giving 20.0 rules (`ir.access`, `models.Constraint`, `Doma
 | Skill | What it produces |
 |---|---|
 | `odoo-requirements` | Workshop packs per business flow; atomic requirements with acceptance criteria; questions log |
-| `odoo-fit-gap` | Requirements typed Standard / Configuration / Studio / OCA / Development / Process change, with evidence and estimate basis |
+| `odoo-fit-gap` | Requirements typed Standard / Configuration / Studio / OCA / Third-party addon / Development / Process change, with evidence and estimate basis |
 | `odoo-functional-spec` | Specifications of gaps, signed by the client and buildable by a developer |
 | `odoo-configuration` | Ordered configuration workbook with irreversible settings flagged and a test per task |
 | `odoo-data-migration` | Migration plan, templates with external IDs, opening balances, rehearsals and validation |
@@ -69,6 +69,13 @@ version-aware copies, giving 20.0 rules (`ir.access`, `models.Constraint`, `Doma
 | `odoo-go-live` | Go/no-go, cutover plan, technical and functional checklists, rollback, hypercare |
 | `odoo-support-triage` | Ticket classified, prioritised, routed, with the answer to the user |
 | `odoo-upgrade` | Version upgrade project: assessment, path, test cycles with key-figure reconciliation, cutover |
+
+### `odoo-tunisia`: Tunisian invoicing projects
+
+Install with `claude plugin install odoo-tunisia@odoo-integrator-skills`.
+Use `odoo-tn-accounting-fit-gap` for a French discovery workshop, an accounting coverage
+matrix and an El Fatoora connector assessment. The [fictional distributor case](plugins/odoo-tunisia/skills/odoo-tn-accounting-fit-gap/references/distributeur.md)
+includes a partial credit note and five acceptance scenarios.
 
 ## The project profile
 

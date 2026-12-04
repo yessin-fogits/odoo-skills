@@ -2,7 +2,7 @@
 """Detect the Odoo version of a project and find code written for another version.
 
     odoo_version_check.py detect [PATH]
-    odoo_version_check.py check PATH [--version 18.0] [--json]
+    odoo_version_check.py check PATH [--version 18.0] [--json] [--strict]
 
 `detect` reads every __manifest__.py under PATH (and odoo/release.py or a Dockerfile
 `FROM odoo:<x>` when present) and reports the Odoo series they declare.
@@ -302,11 +302,17 @@ def cmd_check(args):
         print("No addon (__manifest__.py) found under %s" % args.path)
         return 2
     errors = sum(1 for _, _, f in results for x in f if x[0] == "error")
+    skipped = sum(target is None for _, target, _ in results)
+    checked = len(results) - skipped
+    exit_code = 1 if errors else (2 if args.strict and skipped else 0)
+    summary = "%d addon(s) checked, %d skipped" % (checked, skipped)
     if args.json:
         print(json.dumps([{"addon": n, "target": t and "%d.0" % t, "findings": [
             {"severity": s, "file": fl, "line": ln, "rule": r, "why": w, "fix": fx}
             for s, fl, ln, r, w, fx in f]} for n, t, f in results], indent=2))
-        return 1 if errors else 0
+        if args.strict:
+            print(summary, file=sys.stderr)
+        return exit_code
     for name, target, findings in results:
         if target is None:
             print("%s: no series in manifest version, pass --version" % name)
@@ -318,7 +324,8 @@ def cmd_check(args):
             print("  %-7s %s:%d [%s] %s -> %s" % (severity.upper(), rel, line, rid, why, fix))
     warnings = sum(1 for _, _, f in results for x in f if x[0] == "warning")
     print("Total: %d error(s), %d warning(s)" % (errors, warnings))
-    return 1 if errors else 0
+    print(summary)
+    return exit_code
 
 
 def main(argv=None):
@@ -329,6 +336,7 @@ def main(argv=None):
     p_check = sub.add_parser("check", help="find code that does not match the target version")
     p_check.add_argument("path")
     p_check.add_argument("--version", help="target Odoo version, e.g. 18.0 (default: each manifest's series)")
+    p_check.add_argument("--strict", action="store_true", help="exit nonzero if any addon has no target series")
     p_check.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     if args.command == "detect":
