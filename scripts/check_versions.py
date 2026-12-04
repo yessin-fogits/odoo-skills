@@ -5,10 +5,10 @@ Usage: python3 scripts/check_versions.py <base-ref>   (for example origin/main)
 
 For every plugin with changed files since <base-ref>, the plugin's version must be higher than on
 <base-ref>, and the marketplace version must be higher too. A new plugin only needs the
-marketplace bump, and so does a removed or renamed one (its old folder is gone).
+marketplace bump. A removal or rename must also remove the old folder and marketplace entry.
 """
 import json
-import os
+from pathlib import Path
 import subprocess
 import sys
 
@@ -34,33 +34,45 @@ def as_tuple(version):
 
 
 def main(base):
-    changed = git("diff", "--name-only", f"{base}...HEAD").split()
+    changed = git("diff", "--no-renames", "--name-only", "-z", f"{base}...HEAD").split("\0")
     plugins = sorted({path.split("/")[1] for path in changed
                       if path.startswith("plugins/") and path.count("/") >= 2})
+    if not plugins:
+        print("No plugin changed")
+        return 0
+    marketplace_path = ".claude-plugin/marketplace.json"
+    marketplace = json.loads(Path(marketplace_path).read_text(encoding="utf-8"))
     errors, removed = [], []
     for plugin in plugins:
         manifest = f"plugins/{plugin}/.claude-plugin/plugin.json"
         before = version_at(base, manifest)
         if before is None:
             continue
-        if not os.path.exists(manifest):
-            removed.append(plugin)
+        if not Path(manifest).exists():
+            folder = Path("plugins") / plugin
+            if folder.exists():
+                errors.append(f"{plugin}: missing {manifest} while {folder} still exists")
+            elif any(entry["name"] == plugin or
+                     (isinstance(entry["source"], str) and Path(entry["source"]) == folder)
+                     for entry in marketplace["plugins"]):
+                errors.append(f"{plugin}: remove the stale marketplace entry for {folder}")
+            else:
+                removed.append(plugin)
             continue
         after = current_version(manifest)
         if as_tuple(after) <= as_tuple(before):
             errors.append(f"{plugin}: files changed but version is still {after} "
                           f"(bump {manifest})")
-    if plugins:
-        manifest = ".claude-plugin/marketplace.json"
-        before, after = version_at(base, manifest), current_version(manifest)
-        if before and as_tuple(after) <= as_tuple(before):
-            errors.append(f"marketplace: plugins changed but version is still {after} "
-                          f"(bump {manifest})")
+    before, after = version_at(base, marketplace_path), marketplace["version"]
+    if before and as_tuple(after) <= as_tuple(before):
+        errors.append(f"marketplace: plugins changed but version is still {after} "
+                      f"(bump {marketplace_path})")
     for error in errors:
         print(error)
     if not errors:
         bumped = [plugin for plugin in plugins if plugin not in removed]
-        print("Versions bumped for: " + (", ".join(bumped) or "no plugin changed"))
+        if bumped:
+            print("Versions bumped for: " + ", ".join(bumped))
         if removed:
             print("Removed or renamed: " + ", ".join(removed))
     return 1 if errors else 0

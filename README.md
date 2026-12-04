@@ -92,6 +92,14 @@ to one country lives in that country's plugin.
 
 Install with `claude plugin install odoo-tunisia-localization@odoo-integrator-skills`.
 
+**Upgrading from `odoo-tunisia`?** The plugin has a new name. To switch an existing installation, run these commands in order. If you installed it with `--scope project` or `--scope local`, use the same scope for uninstall and install.
+
+```bash
+claude plugin uninstall odoo-tunisia@odoo-integrator-skills
+claude plugin marketplace update odoo-integrator-skills
+claude plugin install odoo-tunisia-localization@odoo-integrator-skills
+```
+
 | Ask your assistant | Skill | What you get |
 | --- | --- | --- |
 | « Prépare un atelier sur la facturation tunisienne et El Fatoora. » | [`odoo-tn-accounting-fit-gap`](plugins/odoo-tunisia-localization/skills/odoo-tn-accounting-fit-gap/SKILL.md) | A French workshop guide, accounting coverage matrix, and connector assessment |
