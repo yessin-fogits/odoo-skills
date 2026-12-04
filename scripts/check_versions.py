@@ -5,9 +5,10 @@ Usage: python3 scripts/check_versions.py <base-ref>   (for example origin/main)
 
 For every plugin with changed files since <base-ref>, the plugin's version must be higher than on
 <base-ref>, and the marketplace version must be higher too. A new plugin only needs the
-marketplace bump.
+marketplace bump, and so does a removed or renamed one (its old folder is gone).
 """
 import json
+import os
 import subprocess
 import sys
 
@@ -36,11 +37,14 @@ def main(base):
     changed = git("diff", "--name-only", f"{base}...HEAD").split()
     plugins = sorted({path.split("/")[1] for path in changed
                       if path.startswith("plugins/") and path.count("/") >= 2})
-    errors = []
+    errors, removed = [], []
     for plugin in plugins:
         manifest = f"plugins/{plugin}/.claude-plugin/plugin.json"
         before = version_at(base, manifest)
         if before is None:
+            continue
+        if not os.path.exists(manifest):
+            removed.append(plugin)
             continue
         after = current_version(manifest)
         if as_tuple(after) <= as_tuple(before):
@@ -55,7 +59,10 @@ def main(base):
     for error in errors:
         print(error)
     if not errors:
-        print("Versions bumped for: " + (", ".join(plugins) or "no plugin changed"))
+        bumped = [plugin for plugin in plugins if plugin not in removed]
+        print("Versions bumped for: " + (", ".join(bumped) or "no plugin changed"))
+        if removed:
+            print("Removed or renamed: " + ", ".join(removed))
     return 1 if errors else 0
 
 

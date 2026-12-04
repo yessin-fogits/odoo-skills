@@ -17,6 +17,12 @@ rules below apply whether a person or an assistant writes the change.
   already covers.
 - **A new skill:** add it to the plugin of the audience that will use it. Update that plugin's
   table in `README.md` and the role table in section 3 of `ANALYSIS.md`.
+- **Country-specific knowledge** (a localization, tax, e-invoicing, payroll, social security or
+  time-off rule of one country): put it in that country's plugin, for example
+  `odoo-tunisia-localization`. The general plugins (`odoo-dev`, `odoo-functional`,
+  `odoo-delivery`) stay valid for any country: they say "check the localization" without naming
+  one. A first skill for another country starts an `odoo-<country>-localization` plugin
+  (agree with a maintainer first, as below).
 - **A new plugin:** agree with a maintainer first. Open a draft pull request (or an issue) that
   says who would install it separately and why no existing plugin fits.
 
@@ -35,7 +41,7 @@ version than on `main`.
 
 ## Language
 
-- Keep the existing language of the file you edit (`odoo-tunisia` is in French, most other
+- Keep the existing language of the file you edit (`odoo-tunisia-localization` is in French, most other
   skills in English). Write new skills in English unless their users and deliverables are in
   another language.
 - Pull request titles and descriptions are in English so that every reviewer can read them.

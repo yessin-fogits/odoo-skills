@@ -38,6 +38,10 @@ CONTRACTS = {
                        "never in the client repository"],
 }
 
+# Words that only belong in a country plugin. General plugins stay valid for every country.
+COUNTRY_SPECIFIC = re.compile(r"Tunisi|El Fatoora|\bTTN\b|\bCNSS\b|\bIRPP\b|l10n_tn", re.IGNORECASE)
+GENERAL_PLUGINS = ("odoo-dev", "odoo-functional", "odoo-delivery")
+
 MACHINE_PATH = re.compile(r"(/Users/[A-Za-z]|/home/[a-z]|[A-Z]:\\\\Users)")
 
 
@@ -62,6 +66,14 @@ class SkillContractTest(unittest.TestCase):
         for name in VERSION_RANGE:
             with self.subTest(skill=name):
                 self.assertIn("16.0 to 20.0", self.text(name))
+
+    def test_general_plugins_stay_country_neutral(self):
+        for plugin in GENERAL_PLUGINS:
+            for document in (ROOT / "plugins" / plugin).rglob("*.md"):
+                with self.subTest(file=str(document.relative_to(ROOT))):
+                    match = COUNTRY_SPECIFIC.search(document.read_text(encoding="utf-8"))
+                    self.assertIsNone(match, "move country-specific rules to the country plugin, "
+                                             "for example odoo-tunisia-localization")
 
     def test_no_machine_paths(self):
         for name, path in SKILLS.items():

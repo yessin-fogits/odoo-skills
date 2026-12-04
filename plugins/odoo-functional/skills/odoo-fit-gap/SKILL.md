@@ -6,9 +6,8 @@ description: >-
   with evidence from the client's version and edition, hosting constraints (Odoo Online accepts no
   custom code), the company's Studio and OCA policy, cross-requirement impacts and an estimate
   basis. Use for "fit-gap", "gap analysis", "is this standard", "what needs development",
-  "analyse d'écart", "estimation", "chiffrage", "standard ou spécifique". Not for a Tunisian
-  invoicing and El Fatoora assessment (odoo-tn-accounting-fit-gap) or for writing the design of
-  one gap (odoo-functional-spec).
+  "analyse d'écart", "estimation", "chiffrage", "standard ou spécifique". Not for writing the
+  design of one gap (odoo-functional-spec).
 ---
 
 # Odoo fit-gap

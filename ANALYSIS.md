@@ -71,6 +71,7 @@ week.
 | Project manager | Cutover, go-live | Staging copies sending real emails; sequences, lock dates, access rights forgotten; no rollback criteria | `odoo-delivery:odoo-go-live` |
 | Support | Ticket triage | Every ticket escalated to a developer; no reproduction; standard bugs fixed in custom code | `odoo-delivery:odoo-support-triage` |
 | PM + whole team | Major version upgrade | Started without inventory of custom/OCA modules; tested on screens only; no iteration plan | `odoo-delivery:odoo-upgrade` |
+| Consultant on a Tunisian project | Tunisian invoicing, tax and e-invoicing (El Fatoora); payroll and time off next | Local rules mixed into general skills; connector promises nobody tested; credit notes and TND rounding found wrong in UAT | `odoo-tunisia-localization:odoo-tn-accounting-fit-gap` |
 | Whole team | Turn lessons learned on projects into better skills | Knowledge stays with the consultant who found it; non-developers do not open pull requests; client data leaks into examples | `odoo-contribute:propose-change` |
 
 ## 4. Design principles
@@ -90,6 +91,10 @@ week.
    versions it applies to.
 6. **Safety.** Skills never act on a production database, never handle passwords (the user signs in
    themselves), and never run destructive commands without saying so first.
+7. **General first, country rules apart.** The developer, functional and delivery skills hold for
+   any country and only say which localization to check. Rules that exist in one country (tax,
+   e-invoicing, payroll, social security, time off) live in that country's plugin, today
+   `odoo-tunisia-localization`.
 
 ## 5. Not included, on purpose
 
