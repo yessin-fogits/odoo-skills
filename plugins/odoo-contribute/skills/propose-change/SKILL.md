@@ -22,6 +22,7 @@ Only use this skill for changes to the skills marketplace itself. If the request
 |---|---|
 | Correct a step, add an exception or improve an example | Edit the existing skill or its linked reference. Keep the cases it already covers. |
 | Teach a distinct task with its own trigger and deliverable | Add `skills/<name>/SKILL.md` under the existing plugin for that audience. Match the folder name and the frontmatter `name`. The description says what the skill produces, when to use it (with the phrases people actually type, in English and French) and, if it could be confused with another skill, when not to use it. |
+| Add a rule that only applies in one country (tax, e-invoicing, payroll, time off) | Put it in that country's plugin (for example `odoo-tunisia-localization`), not in a general skill. General skills stay valid for every country. |
 | Improve an existing plugin's packaging or scope | Update the plugin manifest, the marketplace entry and the usage instructions. |
 | Create an independently installable plugin | Needs a maintainer's agreement first (see `CONTRIBUTING.md`). Open a **draft** PR that explains who would install it separately and why an existing plugin does not fit. Include its plugin manifest, its marketplace entry, one usable first skill and installation instructions in the README. |
 
@@ -31,7 +32,7 @@ Then update everything a new or renamed skill touches, in the same PR:
 - the role table in section 3 of `ANALYSIS.md` (every skill traces back to a row there);
 - `version` in the plugin's `.claude-plugin/plugin.json` and in `.claude-plugin/marketplace.json`, following the rules in `CONTRIBUTING.md`.
 
-**Language.** Talk to the contributor in their language, but keep the existing language of the file you edit (for example, `odoo-tunisia` skills are in French, most others in English). Write a new skill in English unless its users and deliverables are in another language. Write the PR title and description in English so every reviewer can read them, and add a short summary in the contributor's language if they asked for one.
+**Language.** Talk to the contributor in their language, but keep the existing language of the file you edit (for example, `odoo-tunisia-localization` skills are in French, most others in English). Write a new skill in English unless its users and deliverables are in another language. Write the PR title and description in English so every reviewer can read them, and add a short summary in the contributor's language if they asked for one.
 
 **Privacy.** The repository is public. Keep client names, tax IDs (matricule fiscal), bank details, emails, phone numbers, internal URLs, screenshots and credentials out of files, commit messages, PR text and test output. If private material inspired the change, rewrite it as a general rule with invented data (for example "Société Exemple SARL").
 

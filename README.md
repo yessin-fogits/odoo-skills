@@ -24,8 +24,10 @@ For another role, replace `odoo-functional` in the second command with a plugin 
 | Discovery, configuration, and data migration | [odoo-functional](#functional-consulting) |
 | Addon development and code review | [odoo-dev](#development) |
 | QA, project delivery, and support | [odoo-delivery](#delivery-and-support) |
-| Tunisian invoicing and El Fatoora | [odoo-tunisia](#tunisian-invoicing) |
 | Improving the team's skills and plugins | [odoo-contribute](#team-contributions) |
+
+**Clients in Tunisia.** Add [odoo-tunisia-localization](#odoo-for-tunisian-companies) next to your role's plugin. It holds
+everything specific to Tunisian companies, so the general plugins stay valid for every country.
 
 **Try it.** With `odoo-functional` installed, ask *« Prépare un atelier pour comprendre comment le client traite les retours de marchandises. »* The requirements skill helps you prepare workshop questions and capture requirements with acceptance criteria.
 
@@ -75,27 +77,47 @@ Choose a request that sounds like yours. Open the skill name to read its workflo
 
 For migration requests, say **what is moving**. An existing Odoo database uses `odoo-upgrade`, a custom addon's code uses `odoo-port-module`, and records from another system use `odoo-data-migration`.
 
-### Tunisian invoicing
-
-| Ask your assistant | Skill | What you get |
-| --- | --- | --- |
-| « Prépare un atelier sur la facturation tunisienne et El Fatoora. » | [`odoo-tn-accounting-fit-gap`](plugins/odoo-tunisia/skills/odoo-tn-accounting-fit-gap/SKILL.md) | A French workshop guide, accounting coverage matrix, and connector assessment |
-
-The [fictional distributor case](plugins/odoo-tunisia/skills/odoo-tn-accounting-fit-gap/references/distributeur.md) includes a partial credit note and five acceptance scenarios.
-
 ### Team contributions
 
 | Ask your assistant | Skill | What you get |
 | --- | --- | --- |
 | « زيد مثال متاع فاتورة بالعربي والفرنسي في skill متاع recette. » | [`propose-change`](plugins/odoo-contribute/skills/propose-change/SKILL.md) | A skill or plugin change proposed in a pull request for team review |
 
+## Country plugins
+
+General skills work for any country and only tell you to check the localization. What is specific
+to one country lives in that country's plugin.
+
+### Odoo for Tunisian companies
+
+Install with `claude plugin install odoo-tunisia-localization@odoo-integrator-skills`.
+
+**Upgrading from `odoo-tunisia`?** The plugin has a new name. To switch an existing installation, run these commands in order. If you installed it with `--scope project` or `--scope local`, use the same scope for uninstall and install.
+
+```bash
+claude plugin uninstall odoo-tunisia@odoo-integrator-skills
+claude plugin marketplace update odoo-integrator-skills
+claude plugin install odoo-tunisia-localization@odoo-integrator-skills
+```
+
+| Ask your assistant | Skill | What you get |
+| --- | --- | --- |
+| « Prépare un atelier sur la facturation tunisienne et El Fatoora. » | [`odoo-tn-accounting-fit-gap`](plugins/odoo-tunisia-localization/skills/odoo-tn-accounting-fit-gap/SKILL.md) | A French workshop guide, accounting coverage matrix, and connector assessment |
+
+The [fictional distributor case](plugins/odoo-tunisia-localization/skills/odoo-tn-accounting-fit-gap/references/distributeur.md) includes a partial credit note and five acceptance scenarios.
+
+Next in this plugin: payroll (CNSS, IRPP), time off and other Tunisian HR rules, withholding tax and the
+other tax declarations. Use [`propose-change`](#team-contributions) to add one.
+
 ## How skills work together
 
 Suppose a distributor needs to issue a partial credit note. A consultant can carry the same case through three steps.
 
 1. Use `odoo-requirements` to document when staff issue the credit note and how they know it is correct.
-2. Give those acceptance criteria to `odoo-tn-accounting-fit-gap` to assess accounting coverage and identify what the El Fatoora connector needs to demonstrate.
+2. Give those acceptance criteria to `odoo-fit-gap` to decide what is standard, what is configuration and what needs development in the client's version.
 3. Give the agreed criteria and any remaining gaps to `odoo-test-plan` to build a UAT scenario with expected results.
+
+For a Tunisian client, add `odoo-tn-accounting-fit-gap` at step 2 to cover what the local rules and the El Fatoora connector must demonstrate.
 
 ### The project profile
 

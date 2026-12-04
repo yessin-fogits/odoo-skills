@@ -1,0 +1,19 @@
+{
+  "name": "odoo-tunisia-localization",
+  "description": "Everything specific to Odoo for Tunisian companies, in one plugin: accounting and tax, invoicing and El Fatoora e-invoicing today; payroll, social security and time off to come. Install it next to the general plugins when a client is a Tunisian company.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Odoo Integrator Skills maintainers"
+  },
+  "license": "LGPL-3.0-only",
+  "keywords": [
+    "odoo",
+    "tunisia",
+    "l10n_tn",
+    "accounting",
+    "tax",
+    "e-invoicing",
+    "payroll",
+    "time-off"
+  ]
+}
