@@ -1,7 +1,7 @@
 {
   "name": "odoo-tunisia",
   "description": "Tunisian invoicing discovery, accounting fit-gap and El Fatoora connector acceptance for Odoo integrators.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Odoo Integrator Skills maintainers"
   },

@@ -85,6 +85,35 @@ includes a partial credit note and five acceptance scenarios.
 
 See [Contributing with your AI assistant](#contributing-with-your-ai-assistant).
 
+## Which skill to use
+
+Say it the way you would to a colleague; these are the phrases each skill answers to.
+
+| You say | Skill |
+|---|---|
+| "Which Odoo version is this?", "ce code marche-t-il en 18 ?" | `odoo-version` |
+| "Add a field to the sale order", "développer un module" | `odoo-develop` |
+| "Review this MR", "relis ce module" | `odoo-review` |
+| "Is this `sudo()` safe?", "audit the security of this addon" | `odoo-security` |
+| "I get this traceback", "ça plante", "c'est lent" | `odoo-debug` |
+| "Migrate this module to 18", "portage en v19" (code only) | `odoo-port-module` |
+| "Connect Odoo to our WMS", "API Odoo", "webhook" | `odoo-integration` |
+| "Prepare the sales workshop", "compte rendu d'atelier" | `odoo-requirements` |
+| "Is this standard?", "analyse d'écart", "chiffrage" | `odoo-fit-gap` |
+| "Write the spec for this gap", "spécification fonctionnelle" | `odoo-functional-spec` |
+| "What do we configure first?", "plan de paramétrage" | `odoo-configuration` |
+| "Import customers", "reprise de données", "soldes d'ouverture" | `odoo-data-migration` |
+| "UAT scenarios", "cahier de recette" | `odoo-test-plan` |
+| "Cutover plan", "go/no-go", "mise en production" | `odoo-go-live` |
+| "A user reports…", "ticket client" | `odoo-support-triage` |
+| "Upgrade the database from 16 to 18", "montée de version" (whole project) | `odoo-upgrade` |
+| "Facturation tunisienne", "El Fatoora", "avoir partiel" | `odoo-tn-accounting-fit-gap` |
+| "Improve the test-plan skill", "proposer une amélioration" | `propose-change` |
+
+"Migration" alone is ambiguous: a database moving to a new version is `odoo-upgrade`, custom code
+moving to a new version is `odoo-port-module`, data coming from another system is
+`odoo-data-migration`.
+
 ## The project profile
 
 Project implementation skills start by resolving the project's context and offer to save it in
@@ -146,5 +175,6 @@ a link to share with your reviewer. You can also ask for a preview before publis
 ## Contribution rules and checks
 
 Versions, branch names, languages, evals and privacy rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
-Every pull request runs plugin validation, the script tests, a private-data scan and a version
-check, and is reviewed by the owners in `.github/CODEOWNERS`.
+Every pull request runs plugin validation, a skill check (names, descriptions, size, links), the
+script and skill contract tests, a private-data scan and a version check, and is reviewed by the
+owners in `.github/CODEOWNERS`.

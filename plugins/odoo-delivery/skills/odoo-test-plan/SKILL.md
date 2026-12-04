@@ -5,7 +5,8 @@ description: >-
   business flow derived from requirements and specs, with expected documents, stock moves and
   accounting entries, role and multi-company cases, test data, defect log, regression pack and
   UAT exit criteria. Use for "UAT", "test scenarios", "test plan", "recette", "cahier de
-  recette", "scénarios de test", "regression tests for the upgrade", "plan de tests".
+  recette", "scénarios de test", "regression tests for the upgrade", "plan de tests". Not for the
+  cutover and go/no-go checklist (odoo-go-live).
 ---
 
 # Odoo test plan

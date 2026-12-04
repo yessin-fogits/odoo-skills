@@ -6,7 +6,8 @@ description: >-
   duplicate, cleaning and mapping rules, opening balances (stock, receivables and payables,
   general ledger) that reconcile, rehearsals and validation with the client. Use for "migrate
   the data", "import customers/products", "opening balances", "reprise de données", "migration
-  des données", "import Excel", "soldes d'ouverture".
+  des données", "import Excel", "soldes d'ouverture". Not for a version upgrade of an existing
+  Odoo database (odoo-upgrade) or porting addon code (odoo-port-module).
 ---
 
 # Odoo data migration

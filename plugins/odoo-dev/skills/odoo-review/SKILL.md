@@ -5,7 +5,8 @@ description: >-
   the project's version, dispatching each changed file to the matching
   odoo-guidelines, odoo-web-guidelines, and odoo-security material, then
   judging it on its merits. Use when reviewing a diff, commit, merge request,
-  PR, or module ("review this MR", "relis ce module", "code review Odoo").
+  PR, or module ("review this MR", "relis ce module", "code review Odoo"). Not for a full security
+  audit of an addon (odoo-security) or for writing new code (odoo-develop).
 ---
 
 # Reviewing Odoo code

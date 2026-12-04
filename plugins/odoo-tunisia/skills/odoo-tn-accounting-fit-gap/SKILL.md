@@ -1,7 +1,7 @@
 ---
 name: odoo-tn-accounting-fit-gap
 description: >-
-  Prepare a French discovery workshop, fit-gap matrix and acceptance plan for a Tunisian Odoo invoicing project. Use for facturation tunisienne, avoir partiel, arrondis TND, qualification El Fatoora or a TTN connector estimate.
+  Prepare a French discovery workshop, fit-gap matrix and acceptance plan for a Tunisian Odoo invoicing project. Use for facturation tunisienne, avoir partiel, arrondis TND, qualification El Fatoora or a TTN connector estimate. Not for a general fit-gap outside Tunisian invoicing (odoo-fit-gap).
 ---
 
 # Qualifier la facturation d'un projet tunisien

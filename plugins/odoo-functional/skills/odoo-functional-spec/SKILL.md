@@ -6,7 +6,8 @@ description: >-
   client's version first, then the new behaviour, business rules, data, screens, documents,
   security, edge cases and acceptance tests, so the client can sign it and a developer can build
   it without guessing. Use for "write the spec", "functional design", "spécification
-  fonctionnelle", "spec this gap", "conception fonctionnelle", "ticket description".
+  fonctionnelle", "spec this gap", "conception fonctionnelle", "ticket description". Not for
+  gathering requirements in workshops (odoo-requirements) or classifying them (odoo-fit-gap).
 ---
 
 # Odoo functional specification

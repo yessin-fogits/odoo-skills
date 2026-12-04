@@ -1,6 +1,6 @@
 {
   "name": "odoo-contribute",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Guide teammates from a plain-language request to a reviewed skill or plugin change proposed through GitHub.",
   "author": {
     "name": "Odoo Integrator Skills maintainers"

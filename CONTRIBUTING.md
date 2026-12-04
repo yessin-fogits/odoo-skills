@@ -43,8 +43,9 @@ version than on `main`.
 ## Skill descriptions
 
 The `description` in a skill's frontmatter decides when the skill is used. Say what it produces,
-list the phrases people actually type (in English and French), and add "Not for …" when it
-could be confused with another skill.
+list the phrases people actually type (in English and French), and add "Not for …" naming the
+other skill when the two could be confused. When you add or rename a skill, add a line to
+"Which skill to use" in `README.md`.
 
 ## Evals
 
@@ -79,11 +80,18 @@ Run before publishing, from the repository root:
 ```bash
 claude plugin validate .
 claude plugin validate plugins/<name>
+python3 scripts/check_skills.py
 python3 -m pytest tests
 python3 scripts/check_private_data.py
 python3 scripts/check_versions.py origin/main
 ```
 
+- `check_skills.py` checks that each skill's `name` matches its folder, its description is at most
+  1024 characters and says when to use it, SKILL.md is at most 500 lines, every relative link and
+  `#anchor` resolves, and the README lists the skill.
+- `tests/test_skill_contracts.py` lists the rules that must stay in the skills (for example
+  "Never default to the latest version"). If your change removes one on purpose, update the test
+  in the same pull request and say why in the description.
 - A version-dependent rule states its range and is checked in the source of each version; add it
   to `plugins/odoo-dev/skills/odoo-version/references/version-matrix.md`, and to the checker when
   it can be detected by pattern.
