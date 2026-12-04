@@ -79,7 +79,7 @@ includes a partial credit note and five acceptance scenarios.
 
 ## The project profile
 
-Every skill starts by resolving the project's context and offers to save it in
+Project implementation skills start by resolving the project's context and offers to save it in
 `ODOO_PROJECT.md` at the project root, so no other skill asks again:
 
 ```markdown
@@ -111,7 +111,30 @@ LGPL-3.0 (see `LICENSE` and `COPYING`). The skills `odoo-guidelines`, `odoo-web-
 Copyright Odoo S.A., LGPL-3, and were modified to state the versions each rule applies to and to
 address integrator projects.
 
-## Contributing
+## Contributing with your AI assistant
+
+Connect your AI tool to GitHub using your own account. It needs access to read this repository,
+publish a contribution branch (here or on your fork) and open a pull request. A maintainer
+can help set up the connection once for each teammate.
+
+For Claude Code, add this marketplace and install the contribution plugin:
+
+```bash
+claude plugin marketplace add yessin-fogits/odoo-skills
+claude plugin install odoo-contribute@odoo-integrator-skills
+```
+
+In Claude Code, invoke `/odoo-contribute:propose-change` with your request. In another AI tool
+with GitHub access, ask it to read the [contribution skill](plugins/odoo-contribute/skills/propose-change/SKILL.md)
+in this repository and follow it. Example:
+
+> Améliore la skill de recette pour vérifier le PDF d’une facture bilingue français-arabe.
+> Utilise un client fictif avec un nom long. Montre-moi le résultat attendu et ouvre une PR.
+
+Reply in the same chat to refine the proposal. The assistant updates the same PR and gives you
+a link to share with your reviewer. You can also ask for a preview before publishing.
+
+## Contributor checks
 
 - A version-dependent rule states its range and is checked in the source of each version; add it
   to `plugins/odoo-dev/skills/odoo-version/references/version-matrix.md`, and to the checker when
