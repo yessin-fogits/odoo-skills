@@ -1,0 +1,45 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Claude Code (for plugin validation only, no API key needed)
+        run: npm install -g @anthropic-ai/claude-code@2.1.336
+
+      - name: Validate the marketplace and every plugin
+        run: |
+          claude plugin validate .
+          for plugin in plugins/*/; do
+            claude plugin validate "$plugin"
+          done
+
+      - name: Run script tests
+        run: python3 -m pip install --quiet pytest && python3 -m pytest -q tests
+
+      - name: Scan for private data
+        run: python3 scripts/check_private_data.py
+
+      - name: Check that changed plugins bump their versions
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_versions.py "origin/${{ github.base_ref }}"

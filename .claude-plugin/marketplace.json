@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "odoo-integrator-skills",
   "description": "Skills for Odoo integrator teams (developers, functional consultants, business analysts, project managers, QA and support) on Odoo 16.0 to 20.0.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": {
     "name": "Odoo Integrator Skills maintainers"
   },
@@ -65,6 +65,17 @@
         "tunisia",
         "accounting",
         "invoicing"
+      ]
+    },
+    {
+      "name": "odoo-contribute",
+      "source": "./plugins/odoo-contribute",
+      "description": "Guide teammates from a plain-language request to a reviewed skill or plugin change proposed through GitHub.",
+      "category": "productivity",
+      "tags": [
+        "odoo",
+        "contributions",
+        "github"
       ]
     }
   ]

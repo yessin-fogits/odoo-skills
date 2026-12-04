@@ -11,7 +11,7 @@ respects).
 ## Install
 
 ```bash
-claude plugin marketplace add <path-or-git-url-of-this-repository>
+claude plugin marketplace add yessin-fogits/odoo-skills
 ```
 
 ```bash
@@ -77,9 +77,17 @@ Use `odoo-tn-accounting-fit-gap` for a French discovery workshop, an accounting 
 matrix and an El Fatoora connector assessment. The [fictional distributor case](plugins/odoo-tunisia/skills/odoo-tn-accounting-fit-gap/references/distributeur.md)
 includes a partial credit note and five acceptance scenarios.
 
+### `odoo-contribute`: everyone who improves these skills
+
+| Skill | What it produces |
+|---|---|
+| `propose-change` | A request in English, French, Arabic or Derja turned into a skill or plugin change, tested, and opened or updated as a pull request |
+
+See [Contributing with your AI assistant](#contributing-with-your-ai-assistant).
+
 ## The project profile
 
-Every skill starts by resolving the project's context and offers to save it in
+Project implementation skills start by resolving the project's context and offer to save it in
 `ODOO_PROJECT.md` at the project root, so no other skill asks again:
 
 ```markdown
@@ -111,11 +119,32 @@ LGPL-3.0 (see `LICENSE` and `COPYING`). The skills `odoo-guidelines`, `odoo-web-
 Copyright Odoo S.A., LGPL-3, and were modified to state the versions each rule applies to and to
 address integrator projects.
 
-## Contributing
+## Contributing with your AI assistant
 
-- A version-dependent rule states its range and is checked in the source of each version; add it
-  to `plugins/odoo-dev/skills/odoo-version/references/version-matrix.md`, and to the checker when
-  it can be detected by pattern.
-- After changing the checker, run it on Odoo's own addons of each version with `--version` set to
-  that version: it must report no error.
-- Validate before publishing: `claude plugin validate .` and `claude plugin validate plugins/<name>`.
+Connect your AI tool to GitHub using your own account. It needs access to read this repository,
+push a contribution branch and open a pull request. Team members are added as collaborators and
+push branches here; anyone else works from a fork. A maintainer can help set up the connection
+once for each teammate.
+
+For Claude Code, add this marketplace and install the contribution plugin:
+
+```bash
+claude plugin marketplace add yessin-fogits/odoo-skills
+claude plugin install odoo-contribute@odoo-integrator-skills
+```
+
+In Claude Code, invoke `/odoo-contribute:propose-change` with your request. Other AI tools that
+open this repository read [AGENTS.md](AGENTS.md), which points them to the
+[contribution skill](plugins/odoo-contribute/skills/propose-change/SKILL.md). Example:
+
+> Améliore la skill de recette pour vérifier le PDF d’une facture bilingue français-arabe.
+> Utilise un client fictif avec un nom long. Montre-moi le résultat attendu et ouvre une PR.
+
+Reply in the same chat to refine the proposal. The assistant updates the same PR and gives you
+a link to share with your reviewer. You can also ask for a preview before publishing.
+
+## Contribution rules and checks
+
+Versions, branch names, languages, evals and privacy rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Every pull request runs plugin validation, the script tests, a private-data scan and a version
+check, and is reviewed by the owners in `.github/CODEOWNERS`.

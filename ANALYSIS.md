@@ -71,6 +71,7 @@ week.
 | Project manager | Cutover, go-live | Staging copies sending real emails; sequences, lock dates, access rights forgotten; no rollback criteria | `odoo-delivery:odoo-go-live` |
 | Support | Ticket triage | Every ticket escalated to a developer; no reproduction; standard bugs fixed in custom code | `odoo-delivery:odoo-support-triage` |
 | PM + whole team | Major version upgrade | Started without inventory of custom/OCA modules; tested on screens only; no iteration plan | `odoo-delivery:odoo-upgrade` |
+| Whole team | Turn lessons learned on projects into better skills | Knowledge stays with the consultant who found it; non-developers do not open pull requests; client data leaks into examples | `odoo-contribute:propose-change` |
 
 ## 4. Design principles
 
